@@ -1801,3 +1801,24 @@ class TestSpeciesIdentifier:
         validator = OurValidator(schema)
         assert not validator.validate(properties)
         assert "required field" in str(validator.errors)
+
+
+class TestIgnitionDelayApparatus:
+    """The apparatus kind of an ignition delay file must be one that can measure ignition."""
+
+    @pytest.fixture(scope="function")
+    def properties(self):
+        with open(Path(__file__).parent / "testfile_st.yaml", encoding="utf-8") as f:
+            return yaml.safe_load(f)
+
+    @pytest.mark.parametrize("kind", ["shock tube", "rapid compression machine", "flow reactor"])
+    def test_ignition_apparatus_accepted(self, properties, kind, mock_all_apis):
+        """A flow reactor gives the delay from the residence time to ignition."""
+        properties["apparatus"]["kind"] = kind
+        assert v.validate(properties), v.errors
+
+    def test_jet_stirred_reactor_rejected(self, properties, mock_all_apis):
+        """A jet stirred reactor holds a steady state, so it gives no ignition delay."""
+        properties["apparatus"]["kind"] = "jet stirred reactor"
+        assert not v.validate(properties)
+        assert "a ignition delay cannot be measured in a jet stirred reactor" in str(v.errors)

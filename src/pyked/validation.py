@@ -140,6 +140,8 @@ experiment_apparatus_kinds = {
     "ignition delay": [
         "shock tube",
         "rapid compression machine",
+        # A continuous flow reactor gives the delay from the residence time to ignition
+        "flow reactor",
     ],
     "laminar burning velocity measurement": [
         "counterflow twin flame",

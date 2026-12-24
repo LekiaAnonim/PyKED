@@ -103,7 +103,7 @@ section are required, although some of the sub-keys are optional.
     ``concentration-profiles``), and the :ref:`apparatus <reference-apparatus>` kind must be one
     the measurement can be made on:
 
-        * ``ignition delay``: ``shock tube``, ``rapid compression machine``
+        * ``ignition delay``: ``shock tube``, ``rapid compression machine``, ``flow reactor``
         * ``laminar burning velocity measurement``: ``counterflow twin flame``,
           ``heat flux burner``, ``bunsen burner``, ``outwardly propagating spherical flame``
         * ``speciation measurement``: ``jet stirred reactor``, ``flow reactor``,

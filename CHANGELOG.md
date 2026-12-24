@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - A real *Energy & Fuels* record (`10.1021/ef4017762`) in the CrossRef mock data, so the weekly live API contract tests check that CrossRef still HTML-escapes the journal name, as the converter and validator assume when they unescape it
 
 ### Changed
+- `flow reactor` is an allowed apparatus kind for `ignition delay`. Continuous flow reactors measure ignition delays as the residence time to ignition, as in Beerer and McDonell (2011), doi:10.1016/j.proci.2010.05.015
 - The GitHub Actions workflows use `actions/checkout` v7, `actions/setup-python` v7, `actions/upload-artifact` v7, and `actions/download-artifact` v8, which run on Node.js 24; the earlier versions ran on Node.js 20, which GitHub has deprecated
 - The weekly live API contract tests run only in `pr-omethe-us/PyKED`, not in forks
 
